@@ -33,12 +33,17 @@ A full-stack RFQ (Request for Quotation) and CAD cost management system with buy
 - Ensure PostgreSQL is running
 - Configure backend/.env
 
-Example .env values:
-- DATABASE_URL=postgresql://postgres:nnk123@localhost:5432/filedb
-- MINIO_ENDPOINT=localhost:9000
-- MINIO_ACCESS_KEY=cmti
-- MINIO_SECRET_KEY=cmti@1234
-- MINIO_BUCKET=stp-file
+Example `backend/.env` for local development. Replace every placeholder with credentials created for your own instance:
+
+```dotenv
+DATABASE_URL=postgresql://<db_user>:<db_password>@localhost:5432/filedb
+MINIO_ENDPOINT=localhost:9000
+MINIO_ACCESS_KEY=<minio_access_key>
+MINIO_SECRET_KEY=<minio_secret_key>
+MINIO_BUCKET=stp-file
+```
+
+Keep `backend/.env` out of Git. Do not reuse local credentials in shared or live environments.
 
 Run backend:
 - python start_all.py
@@ -52,15 +57,9 @@ From the frontend/ folder:
 Frontend runs at http://localhost:3000
 Backend runs at http://localhost:8000
 
-## Default Login
+## Local demo accounts
 
-Buyer:
-- Username: buyer
-- Password: buyer123
-
-Manufacturer:
-- Username: admin
-- Password: admin123
+Use separate buyer and manufacturer test accounts with unique passwords for your local instance. Replace any seeded demo credentials before exposing the app to anyone else. Use synthetic CAD files for demos.
 
 ## API Docs
 
